@@ -1,0 +1,474 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "description": "Row type: summary, conversation, topic, hourly, weekday or sender",
+        "nullable": true,
+        "example": "summary"
+      },
+      "language": {
+        "type": "string",
+        "description": "Detected or selected language: pt, en or es",
+        "nullable": true,
+        "example": "pt"
+      },
+      "chats": {
+        "type": "integer",
+        "description": "Number of chats provided",
+        "nullable": true,
+        "example": 3
+      },
+      "chatsWithMessages": {
+        "type": "integer",
+        "description": "Chats with at least one recognised message",
+        "nullable": true,
+        "example": 3
+      },
+      "messagesAnalyzed": {
+        "type": "integer",
+        "description": "User messages analysed (system messages excluded)",
+        "nullable": true,
+        "example": 128
+      },
+      "chargeableMessages": {
+        "type": "integer",
+        "description": "Messages counted for pay-per-event pricing",
+        "nullable": true,
+        "example": 128
+      },
+      "systemMessages": {
+        "type": "integer",
+        "description": "System messages ignored (encryption notice, group events)",
+        "nullable": true,
+        "example": 4
+      },
+      "mediaMessages": {
+        "type": "integer",
+        "description": "Media placeholder messages (image, audio, sticker...)",
+        "nullable": true,
+        "example": 9
+      },
+      "deletedMessages": {
+        "type": "integer",
+        "description": "Deleted-message placeholders",
+        "nullable": true,
+        "example": 1
+      },
+      "conversations": {
+        "type": "integer",
+        "description": "Conversation sessions after splitting by silence gap",
+        "nullable": true,
+        "example": 12
+      },
+      "customerConversations": {
+        "type": "integer",
+        "description": "Conversations containing at least one customer message",
+        "nullable": true,
+        "example": 11
+      },
+      "customerMessages": {
+        "type": "integer",
+        "description": "Messages sent by the customer side",
+        "nullable": true,
+        "example": 80
+      },
+      "teamMessages": {
+        "type": "integer",
+        "description": "Messages sent by the team/business side",
+        "nullable": true,
+        "example": 48
+      },
+      "teamNamesInferred": {
+        "type": "boolean",
+        "description": "True when teamNames was empty and the most frequent sender was treated as team",
+        "nullable": true,
+        "example": false
+      },
+      "medianFirstResponseMinutes": {
+        "type": "number",
+        "description": "Median minutes from first customer message to first team reply",
+        "nullable": true,
+        "example": 18
+      },
+      "p90FirstResponseMinutes": {
+        "type": "number",
+        "description": "90th percentile first-response minutes",
+        "nullable": true,
+        "example": 95
+      },
+      "medianResponseMinutes": {
+        "type": "number",
+        "description": "Median minutes to answer a customer message burst",
+        "nullable": true,
+        "example": 12
+      },
+      "answeredWithin5MinPct": {
+        "type": "number",
+        "description": "Percent of customer conversations answered within 5 minutes",
+        "nullable": true,
+        "example": 25
+      },
+      "answeredWithin30MinPct": {
+        "type": "number",
+        "description": "Percent of customer conversations answered within 30 minutes",
+        "nullable": true,
+        "example": 63.6
+      },
+      "answeredWithin60MinPct": {
+        "type": "number",
+        "description": "Percent of customer conversations answered within 60 minutes",
+        "nullable": true,
+        "example": 81.8
+      },
+      "unansweredConversations": {
+        "type": "integer",
+        "description": "Customer conversations with no team reply",
+        "nullable": true,
+        "example": 2
+      },
+      "awaitingReplyConversations": {
+        "type": "integer",
+        "description": "Conversations ending with a customer message",
+        "nullable": true,
+        "example": 4
+      },
+      "lastWordByCustomerConversations": {
+        "type": "integer",
+        "description": "Conversations where the customer sent the last message",
+        "nullable": true,
+        "example": 4
+      },
+      "peakCustomerHour": {
+        "type": "integer",
+        "description": "Hour of day (0-23) with most customer messages",
+        "nullable": true,
+        "example": 10
+      },
+      "peakCustomerWeekday": {
+        "type": "integer",
+        "description": "Weekday (0=Sunday) with most customer messages",
+        "nullable": true,
+        "example": 2
+      },
+      "dateFrom": {
+        "type": "string",
+        "description": "First message timestamp (export wall-clock time, ISO format)",
+        "nullable": true,
+        "example": "2026-12-01T09:02:00.000Z"
+      },
+      "dateTo": {
+        "type": "string",
+        "description": "Last message timestamp (export wall-clock time, ISO format)",
+        "nullable": true,
+        "example": "2026-12-13T18:07:00.000Z"
+      },
+      "customerMessagesWithinBusinessHours": {
+        "type": "integer",
+        "description": "Customer messages inside business hours, when configured",
+        "nullable": true,
+        "example": 60
+      },
+      "customerMessagesOutsideBusinessHours": {
+        "type": "integer",
+        "description": "Customer messages outside business hours, when configured",
+        "nullable": true,
+        "example": 20
+      },
+      "medianFirstResponseWithinBusinessHours": {
+        "type": "number",
+        "description": "Median first-response minutes for conversations starting in business hours",
+        "nullable": true,
+        "example": 15
+      },
+      "medianFirstResponseOutsideBusinessHours": {
+        "type": "number",
+        "description": "Median first-response minutes for conversations starting outside business hours",
+        "nullable": true,
+        "example": 240
+      },
+      "truncated": {
+        "type": "boolean",
+        "description": "True when maxMessages cap cut off messages",
+        "nullable": true,
+        "example": false
+      },
+      "parseWarnings": {
+        "type": "array",
+        "description": "Parsing warnings (ambiguous dates, ignored lines, inferred team)",
+        "nullable": true,
+        "example": [],
+        "items": {
+          "type": "string"
+        }
+      },
+      "findings": {
+        "type": "array",
+        "description": "Plain-language top findings",
+        "nullable": true,
+        "example": [
+          "2 of 11 conversations received no team reply."
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "chat": {
+        "type": "string",
+        "description": "Chat label (masked by default)",
+        "nullable": true,
+        "example": "Chat 1"
+      },
+      "conversationIndex": {
+        "type": "integer",
+        "description": "Conversation session number inside the chat",
+        "nullable": true,
+        "example": 1
+      },
+      "startedAt": {
+        "type": "string",
+        "description": "Conversation start timestamp",
+        "nullable": true,
+        "example": "2026-12-13T09:02:00.000Z"
+      },
+      "endedAt": {
+        "type": "string",
+        "description": "Conversation end timestamp",
+        "nullable": true,
+        "example": "2026-12-13T09:22:00.000Z"
+      },
+      "messageCount": {
+        "type": "integer",
+        "description": "Messages in the conversation",
+        "nullable": true,
+        "example": 3
+      },
+      "participants": {
+        "type": "integer",
+        "description": "Distinct senders in the conversation",
+        "nullable": true,
+        "example": 2
+      },
+      "teamInitiated": {
+        "type": "boolean",
+        "description": "True when the team sent the first message",
+        "nullable": true,
+        "example": false
+      },
+      "answered": {
+        "type": "boolean",
+        "description": "True when the team replied after the first customer message",
+        "nullable": true,
+        "example": true
+      },
+      "awaitingReply": {
+        "type": "boolean",
+        "description": "True when the conversation ends with a customer message",
+        "nullable": true,
+        "example": false
+      },
+      "firstResponseMinutes": {
+        "type": "number",
+        "description": "Minutes from first customer message to first team reply",
+        "nullable": true,
+        "example": 18
+      },
+      "lastSenderSide": {
+        "type": "string",
+        "description": "Side that sent the last message: team or customer",
+        "nullable": true,
+        "example": "team"
+      },
+      "topics": {
+        "type": "object",
+        "description": "Intent topic counts in this conversation",
+        "nullable": true,
+        "example": {
+          "price": 1,
+          "delivery": 1
+        },
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "urgency": {
+        "type": "boolean",
+        "description": "True when complaint or cancellation/refund topics were found",
+        "nullable": true,
+        "example": false
+      },
+      "mediaCounts": {
+        "type": "object",
+        "description": "Media placeholder counts by type",
+        "nullable": true,
+        "example": {
+          "image": 1
+        },
+        "properties": {},
+        "required": [],
+        "additionalProperties": true
+      },
+      "startedWithinBusinessHours": {
+        "type": "boolean",
+        "description": "True when the conversation started inside business hours",
+        "nullable": true,
+        "example": true
+      },
+      "messages": {
+        "type": "array",
+        "description": "Message texts, only when includeMessageText is enabled",
+        "nullable": true,
+        "example": [],
+        "items": {
+          "type": "object"
+        }
+      },
+      "topic": {
+        "type": "string",
+        "description": "Intent topic id",
+        "nullable": true,
+        "example": "price"
+      },
+      "label": {
+        "type": "string",
+        "description": "Intent topic label",
+        "nullable": true,
+        "example": "Price / quote"
+      },
+      "shareOfCustomerMessagesPct": {
+        "type": "number",
+        "description": "Share of customer messages mentioning the topic, percent",
+        "nullable": true,
+        "example": 12.5
+      },
+      "hour": {
+        "type": "integer",
+        "description": "Hour of day 0-23",
+        "nullable": true,
+        "example": 10
+      },
+      "weekday": {
+        "type": "integer",
+        "description": "Weekday 0=Sunday to 6=Saturday",
+        "nullable": true,
+        "example": 2
+      },
+      "totalMessages": {
+        "type": "integer",
+        "description": "Customer plus team messages in the bucket",
+        "nullable": true,
+        "example": 20
+      },
+      "conversationsStarted": {
+        "type": "integer",
+        "description": "Conversations started in the bucket",
+        "nullable": true,
+        "example": 3
+      },
+      "sender": {
+        "type": "string",
+        "description": "Sender label (masked by default)",
+        "nullable": true,
+        "example": "Customer 1"
+      },
+      "side": {
+        "type": "string",
+        "description": "Sender side: team or customer",
+        "nullable": true,
+        "example": "customer"
+      },
+      "shareOfMessagesPct": {
+        "type": "number",
+        "description": "Share of all messages sent by this sender, percent",
+        "nullable": true,
+        "example": 10
+      },
+      "lastWordCount": {
+        "type": "integer",
+        "description": "Conversations where this sender sent the last message",
+        "nullable": true,
+        "example": 2
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "description": "Summary, conversation, topic, hourly, weekday and sender rows. Filter by the type field.",
+      "transformation": {
+        "fields": [
+          "type",
+          "chat",
+          "startedAt",
+          "messageCount",
+          "customerMessages",
+          "teamMessages",
+          "answered",
+          "firstResponseMinutes",
+          "lastSenderSide",
+          "topic",
+          "hour",
+          "sender"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "type": {
+            "label": "type",
+            "format": "text"
+          },
+          "chat": {
+            "label": "chat",
+            "format": "text"
+          },
+          "startedAt": {
+            "label": "startedAt",
+            "format": "date"
+          },
+          "messageCount": {
+            "label": "messageCount",
+            "format": "number"
+          },
+          "customerMessages": {
+            "label": "customerMessages",
+            "format": "number"
+          },
+          "teamMessages": {
+            "label": "teamMessages",
+            "format": "number"
+          },
+          "answered": {
+            "label": "answered",
+            "format": "boolean"
+          },
+          "firstResponseMinutes": {
+            "label": "firstResponseMinutes",
+            "format": "number"
+          },
+          "lastSenderSide": {
+            "label": "lastSenderSide",
+            "format": "text"
+          },
+          "topic": {
+            "label": "topic",
+            "format": "text"
+          },
+          "hour": {
+            "label": "hour",
+            "format": "number"
+          },
+          "sender": {
+            "label": "sender",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}
